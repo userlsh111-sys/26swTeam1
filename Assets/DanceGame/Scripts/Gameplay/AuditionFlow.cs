@@ -10,6 +10,8 @@ public class AuditionFlow : MonoBehaviour
 {
     [SerializeField] private VideoClip introClip;
     [SerializeField] private string songTitle = "RESCENE - Pretty Girl";
+    [Tooltip("Off when the uGUI HUD/results screens replace the temporary Menu/Playing/Result boxes. Hand-touch menus are always drawn.")]
+    [SerializeField] private bool drawLegacyOverlay = true;
     public AuditionStage Stage { get; private set; }
     public event Action<AuditionStage> StageChanged;
     public bool SplitScreen => Stage >= AuditionStage.SongSelection;
@@ -51,6 +53,18 @@ public class AuditionFlow : MonoBehaviour
         if (introClip == null) return;
         video.clip = introClip;
         video.Prepare();
+    }
+    // Starts (or restarts) the dance right away, skipping hand-touch song selection. Used by UI Retry.
+    public void BeginPerformance()
+    {
+        game.StartGame();
+        if (game.Error == null) ChangeStage(AuditionStage.Playing);
+    }
+    // Stops the dance and goes back to the Menu stage. Used by UI "Main Menu".
+    public void ReturnToMenu()
+    {
+        game.ResetGame();
+        ChangeStage(AuditionStage.Menu);
     }
     private void OnVideoPrepared(VideoPlayer player)
     { if (isActiveAndEnabled && Stage == AuditionStage.Intro) player.Play(); }
@@ -107,6 +121,7 @@ public class AuditionFlow : MonoBehaviour
     }
     private void OnGUI()
     {
+        if (!drawLegacyOverlay && (Stage == AuditionStage.Menu || Stage == AuditionStage.Playing || Stage == AuditionStage.Result)) return;
         int depth = GUI.depth;
         GUI.depth = -10;
         if (Stage == AuditionStage.Menu)

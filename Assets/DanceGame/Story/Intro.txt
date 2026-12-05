@@ -1,0 +1,92 @@
+# BECOME AN IDOL — Story Intro
+# Plays after Main Menu > Start, then hands over to the dance gameplay (countdown).
+# Syntax: see README.md in this folder.   Format of a line:  speaker(expression): 한국어 | English
+# Expressions with art:  scout = neutral / smiling / excited / shocked     sara = neutral / smiling / worried
+#                        player = neutral / confused / shy
+# Cutscenes (cs01..cs06) are full-screen illustrations: hide the standing characters before showing one.
+
+# ───────── SCENE 1 — A RANDOM ENCOUNTER ─────────
+@bg street cut
+@show player left neutral
+@fade in 1.0
+narration: 오늘도 평범한 하루였다… | It was another ordinary day…
+
+# CS01 — the Scout notices the player
+@hidebox
+@hideall
+@bg cs01 cross 0.8
+scout(shocked): 잠깐만요! | Wait a second!
+scout(excited): 방금 그 움직임…! | Those movements just now…!
+scout(excited): 당신, 혹시 아이돌 해볼 생각 없어요?! | Have you ever thought about becoming an idol?!
+
+@hidebox
+@bg street cross 0.6
+@show player left neutral
+@show scout right excited
+player(confused): 네? 저요? | Me?
+scout(smiling): 맞아요! 바로 당신! | Yes! You!
+@move scout center
+scout(excited): 숨겨진 스타의 재능이 느껴져요! | I can sense your hidden star talent!
+@expr player shy
+narration: (스카우터의 눈이 말 그대로 반짝이고 있다…) | (The scout's eyes are literally sparkling…)
+@move scout right
+
+# ───────── SCENE 2 — THE AGENCY ─────────
+# CS02 — arrival at the agency
+@hidebox
+@fade out 0.6
+@hideall
+@bg cs02 cut
+@fade in 0.8
+narration: 그리고 정신을 차려보니… | And before I knew it…
+narration: 나는 어느 아이돌 회사 앞에 서 있었다. | I was standing in front of an idol agency.
+player(shy): 잠깐만요… 저 춤 못 추는데요? | Wait… I can't dance, though.
+scout(smiling): 괜찮아요! 일단 오디션부터! | It's fine! Let's start with the audition!
+
+# --- Optional demo branch: shows how @choice works. Delete from here to "@label audition" to keep it linear. ---
+@hidebox
+@bg agency cross 0.6
+@show player left shy
+@show scout right smiling
+@choice
+- 해볼게요…! | I'll give it a try…! -> agree
+- (슬쩍 도망친다) | (Quietly try to run away) -> run
+@label run
+scout(shocked): 어딜 가요~? 오디션장은 이쪽이에요! | Where are you going~? The audition room is this way!
+@expr player confused
+narration: 스카우터가 내 손목을 꽉 붙잡았다. | The scout grabbed my wrist. Firmly.
+@goto audition
+@label agree
+scout(excited): 바로 그 자세예요! 가요, 가요! | That's the spirit! Let's go, let's go!
+@label audition
+
+# ───────── SCENE 3 — AUDITION ROOM ─────────
+@hidebox
+@fade out 0.6
+@hideall
+@bg audition_room cut
+@show player left shy
+@show scout right neutral
+@fade in 0.8
+player(shy): 저… 정말 춤을 못 춰요. | I… really can't dance.
+scout(smiling): 괜찮습니다! 자신감을 가지세요! | It's okay! Have confidence!
+
+# CS03 — Sa Ra appears
+@hidebox
+@hideall
+@bg cs03 cross 0.8
+sara(smiling): 안녕하세요! 저는 사라예요. | Hello! I'm Sa Ra.
+sara(smiling): 너무 걱정하지 마세요. | Don't worry too much.
+
+@hidebox
+@bg audition_room cross 0.6
+@show player left neutral
+@show scout right smiling
+@show sara center smiling
+sara(neutral): 그냥 저를 따라 하면 돼요! | Just follow me!
+sara(smiling): 준비됐어요? | Are you ready?
+
+# Hand over to the existing dance gameplay (countdown starts next).
+@hidebox
+@fade out 0.8
+@end

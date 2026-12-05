@@ -1,0 +1,66 @@
+# BECOME AN IDOL — UI text. One line per key:  key<TAB>Korean<TAB>English
+# Story dialogue is NOT here: it stays in Story/*.txt as  한국어 | English.
+# Use \n for a line break. Keys are referenced by LocalizedText components and UI scripts.
+# --- Main menu
+menu.start	시작	START
+menu.settings	설정	SETTINGS
+menu.exit	종료	EXIT
+# --- Settings
+settings.title	설정	SETTINGS
+settings.volume	볼륨	VOLUME
+settings.language	언어	LANGUAGE
+settings.korean	한국어	KOREAN
+settings.english	영어	ENGLISH
+settings.back	뒤로	BACK
+# --- Story
+story.skip	건너뛰기	SKIP
+# --- Gameplay HUD
+hud.nowPlaying	지금 재생 중	NOW PLAYING
+hud.next	다음	NEXT
+hud.pose	포즈	POSE
+hud.start	시작!	START!
+hud.go	가자!	GO!
+hud.finish	끝!	FINISH!
+hud.score	점수	SCORE
+hud.perfect	퍼펙트	PERFECT
+hud.good	굿	GOOD
+hud.miss	미스	MISS
+feedback.perfect	퍼펙트!	PERFECT
+feedback.good	굿!	GOOD
+feedback.miss	미스	MISS
+# Pose names by PoseDefinition.id (GameFlow poses). Unknown ids show the pose's own displayName.
+pose.test-right	오른손 타깃	Right hand target
+pose.test-left	왼손 타깃	Left hand target
+pose.test-arm	오른팔 수평	Right forearm horizontal
+# Sara choreography poses (ChoreographyBuilder ids)
+pose.heart	손하트	Finger Heart
+pose.pose-1	허리 손 & 손바닥 위로	Hip & Palm Up
+pose.pose-2	어깨 으쓱 킥	Shrug Kick
+pose.pose-3	손가락 위로	Point Up
+pose.pose-4	손가락 옆으로	Point Out
+pose.pose-5	오른쪽 스윙	Swing Right
+pose.pose-6	왼쪽 스윙	Swing Left
+pose.pose-7	주먹 위로 (오른쪽)	Fist Up Right
+pose.pose-8	주먹 위로 (왼쪽)	Fist Up Left
+pose.pose-9	허리 손 & 뻗기	Hip & Reach
+pose.pose-10	귀여운 주먹	Cute Fist
+pose.pose-11	브이	V Sign
+# --- Results
+results.title	결과	RESULTS
+results.finalScore	최종 점수	FINAL SCORE
+results.perfect	퍼펙트	PERFECT
+results.good	굿	GOOD
+results.miss	미스	MISS
+results.accuracy	정확도	ACCURACY
+results.retry	다시 하기	RETRY
+results.continue	계속	CONTINUE
+results.mainMenu	메인 메뉴	MAIN MENU
+# --- Endings (StoryFlow good / bad screens)
+ending.good.title	데뷔 성공!	DEBUT SUCCESS!
+ending.good.description	아이돌로서의 여정이 시작되었다.	YOUR JOURNEY AS AN IDOL HAS BEGUN.
+ending.good.retry	다시 플레이	PLAY AGAIN
+ending.good.mainMenu	메인 메뉴	MAIN MENU
+ending.bad.title	오디션 탈락…	AUDITION FAILED…
+ending.bad.description	그래도 포기하지 마!	BUT DON'T GIVE UP!
+ending.bad.retry	다시 도전	TRY AGAIN
+ending.bad.mainMenu	메인 메뉴	MAIN MENU

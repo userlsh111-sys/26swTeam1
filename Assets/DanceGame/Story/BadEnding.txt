@@ -1,0 +1,15 @@
+# BECOME AN IDOL — Bad Ending (rank C / D by default). A little sad, never cruel.
+# CS06 — failed audition, Sa Ra encourages the player.
+
+@bg cs06 cut
+@fade in 1.2
+narration: …… | ……
+player(confused): ……끝났나요? | …Is it over?
+scout(neutral): 네… 수고하셨습니다. | Yes… thank you for your effort.
+sara(worried): 괜찮아요! | It's okay!
+sara(smiling): 연습하면 더 잘할 수 있을 거예요! | You can do better with practice!
+narration: 오늘은 조금 아쉬웠지만… | Today was a little disappointing…
+narration: 다음에는 더 잘할 수 있을지도 모른다. | But maybe next time I'll do better.
+@hidebox
+@fade out 0.8
+@end

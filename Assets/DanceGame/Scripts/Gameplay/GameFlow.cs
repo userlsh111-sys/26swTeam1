@@ -46,6 +46,21 @@ public class GameFlow : MonoBehaviour
     public event Action StateChanged;
     public event Action<int, PoseGrade, int> PoseJudged;
 
+    [Header("Music-synced choreography (added for the full dance; off = original behaviour)")]
+    [Tooltip("On: the song is the single clock. Pose i is shown from the end of pose i-1 to the end of pose i "
+           + "(sum of durationSeconds since the music started). A successful hold scores once and the pose stays "
+           + "on screen until its window ends; there is no countdown between poses.")]
+    [SerializeField] private bool syncToMusic = false;
+    private float songStartTime;
+
+    // End of pose i on the song timeline (realtime clock anchored at the moment the music starts).
+    private float WindowEnd(int index)
+    {
+        float t = songStartTime;
+        for (int i = 0; i <= index && i < PoseCount; i++) t += poses[i].durationSeconds;
+        return t;
+    }
+
     [SerializeField] private AudioClip songClip;
     [SerializeField, Range(0f, 1f)] private float songVolume = 0.8f;
     private AudioSource music;
@@ -136,6 +151,16 @@ public class GameFlow : MonoBehaviour
             if (now < phaseEnd) return;
             PoseIndex++;
             if (PoseIndex >= PoseCount) SetPhase(DanceGameState.Finished, 0);
+            else if (syncToMusic)
+            {
+                // Next scheduled pose starts immediately; its deadline is fixed by the song timeline.
+                hold.Reset();
+                LastGrade = PoseGrade.None;
+                CurrentEvaluation = default(PoseEvaluation);
+                lastSampleTime = now;
+                lastSampleVersion = input.SampleVersion;
+                SetPhase(DanceGameState.Judging, Mathf.Max(0f, WindowEnd(PoseIndex) - now));
+            }
             else
             {
                 hold.Reset();
@@ -176,7 +201,9 @@ public class GameFlow : MonoBehaviour
         }
         Score += awarded;
         int completedIndex = PoseIndex;
-        SetPhase(DanceGameState.Feedback, feedbackSeconds);
+        // Music sync: scored once; stay on this pose until its scheduled end (never advance early).
+        SetPhase(DanceGameState.Feedback, syncToMusic
+            ? Mathf.Max(0f, WindowEnd(PoseIndex) - Time.realtimeSinceStartup) : feedbackSeconds);
         PoseJudged?.Invoke(completedIndex, grade, awarded);
     }
 
@@ -185,6 +212,7 @@ public class GameFlow : MonoBehaviour
         if (state == DanceGameState.Judging && !musicStarted)
         {
             musicStarted = true;
+            songStartTime = Time.realtimeSinceStartup;
             if (music != null && music.clip != null) music.Play();
         }
         if (state == DanceGameState.Finished && music != null) music.Stop();

@@ -1,0 +1,38 @@
+# BECOME AN IDOL — Good Ending (rank S / A / B by default; see StoryFlow in the Inspector)
+# Order: contract signing > CS04 > debut stage > CS05 > fans > debut announcement > ending screen.
+
+@bg contract cut
+@fade in 1.0
+@title 계약 체결 | CONTRACT SIGNING
+@wait 1.4
+@title clear
+
+# CS04 — contract signing
+@bg cs04 cross 0.8
+narration: 그리고 그날… | And that day…
+narration: 내 인생이 바뀌었다. | My life changed.
+scout(excited): 정말 대단해요!! | That was incredible!!
+scout(excited): 이건 데뷔해야 합니다! | You have to debut!
+sara(smiling): 축하해요! | Congratulations!
+
+@hidebox
+@bg debut_stage cross 0.8
+@title 데뷔 무대 | DEBUT STAGE
+@wait 1.4
+@title clear
+
+# CS05 — idol debut
+@bg cs05 cross 0.8
+sara(smiling): 이제 우리와 함께 아이돌이 되는 거예요! | You're going to become an idol with us!
+
+# Celebration montage (click to skip ahead)
+@hidebox
+@bg fans cross 0.6
+@title 팬들의 함성 · 보랏빛 응원봉 | FANS & PURPLE LIGHTSTICKS
+@wait 1.8
+@title clear
+# The announcement artwork already carries its own "DEBUT ANNOUNCEMENT" title.
+@bg announcement cross 0.6
+@wait 2.2
+@fade out 0.8
+@end

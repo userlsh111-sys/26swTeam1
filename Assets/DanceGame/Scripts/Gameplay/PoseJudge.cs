@@ -12,12 +12,14 @@ public class PoseJudge : MonoBehaviour
     private Texture2D circle;
     private GameFlow flow;
     private AuditionFlow audition;
+    private skeletonTest skeleton;
 
     private void Awake()
     {
         input = GetComponent<KinectInput>();
         flow = GetComponent<GameFlow>();
         audition = GetComponent<AuditionFlow>();
+        skeleton = GetComponent<skeletonTest>();
         circle = new Texture2D(64, 64, TextureFormat.RGBA32, false);
         for (int y = 0; y < 64; y++)
             for (int x = 0; x < 64; x++)
@@ -73,6 +75,13 @@ public class PoseJudge : MonoBehaviour
     }
     private void OnDestroy() { if (circle != null) Destroy(circle); }
 
+    // Same display mapping as the skeleton overlay (display only; judging uses raw Kinect coordinates).
+    private Vector2 Gui(Vector2 normalized, float width)
+    {
+        if (skeleton != null) return skeleton.ToGui(normalized, width);
+        return new Vector2(normalized.x * width, (1 - normalized.y) * Screen.height);
+    }
+
     private void DrawChallengeTargets(float width)
     {
         PoseDefinition pose = flow.CurrentPose;
@@ -85,18 +94,18 @@ public class PoseJudge : MonoBehaviour
             foreach (JointTarget target in pose.joints)
             {
                 if (target == null) continue;
-                GUI.DrawTexture(new Rect((target.center.x - target.radii.x) * width,
-                    (1 - target.center.y - target.radii.y) * Screen.height,
-                    target.radii.x * 2 * width, target.radii.y * 2 * Screen.height), circle);
-                GUI.Label(new Rect(target.center.x * width,
-                    (1 - target.center.y) * Screen.height, 180, 25), target.joint.ToString());
+                Vector2 min = Gui(target.center + new Vector2(-target.radii.x, target.radii.y), width);
+                Vector2 max = Gui(target.center + new Vector2(target.radii.x, -target.radii.y), width);
+                Vector2 c = Gui(target.center, width);
+                GUI.DrawTexture(new Rect(min.x, min.y, max.x - min.x, max.y - min.y), circle);
+                GUI.Label(new Rect(c.x, c.y, 180, 25), target.joint.ToString());
             }
         if (pose.bones != null)
             foreach (BoneTarget target in pose.bones)
             {
                 if (target == null) continue;
-                Vector2 start = new Vector2(target.start.x * width, (1 - target.start.y) * Screen.height);
-                Vector2 end = new Vector2(target.end.x * width, (1 - target.end.y) * Screen.height);
+                Vector2 start = Gui(target.start, width);
+                Vector2 end = Gui(target.end, width);
                 GUIUtility.RotateAroundPivot(Mathf.Atan2(end.y - start.y, end.x - start.x) * Mathf.Rad2Deg, start);
                 GUI.DrawTexture(new Rect(start.x, start.y - 4, Vector2.Distance(start, end), 8), Texture2D.whiteTexture);
                 GUI.matrix = savedMatrix;

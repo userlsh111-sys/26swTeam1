@@ -11,12 +11,29 @@ public class skeletonTest : MonoBehaviour
         {2,8},{8,9},{9,10},{10,11},{0,12},{12,13},{13,14},{14,15},
         {0,16},{16,17},{17,18},{18,19}
     };
+    // Display-only layout for the dance screen (Playing / Result). Joint data and pose judging are unchanged;
+    // hand-touch menus keep the exact 1:1 mapping because real hands must reach real buttons there.
+    [Header("Dance screen view (display only)")]
+    [SerializeField, Range(0.3f, 1f)] private float danceViewScale = 0.8f;
+    [Tooltip("Horizontal shift as a fraction of the screen width (negative = left).")]
+    [SerializeField, Range(-0.5f, 0.5f)] private float danceViewOffsetX = -0.07f;
+
     private void Awake() { input = GetComponent<KinectInput>(); audition = GetComponent<AuditionFlow>(); }
-    private Vector2 ScreenPoint(int index, float width)
+
+    private bool DanceView => audition != null && audition.isActiveAndEnabled
+        && (audition.Stage == AuditionStage.Playing || audition.Stage == AuditionStage.Result);
+
+    // Normalized Kinect point -> GUI point inside the skeleton group. PoseJudge uses the same mapping
+    // for its target lines, so targets and skeleton always line up.
+    public Vector2 ToGui(Vector2 normalized, float width)
     {
-        Vector2 point = input.JointPositions[index];
-        return new Vector2(point.x * width, (1 - point.y) * Screen.height);
+        Vector2 p = new Vector2(normalized.x * width, (1 - normalized.y) * Screen.height);
+        if (!DanceView) return p;
+        Vector2 pivot = new Vector2(width * .5f, Screen.height);   // shrink toward the floor, centre of the panel
+        return pivot + (p - pivot) * danceViewScale + new Vector2(danceViewOffsetX * Screen.width, 0);
     }
+
+    private Vector2 ScreenPoint(int index, float width) { return ToGui(input.JointPositions[index], width); }
     private void OnGUI()
     {
         bool split = audition != null && audition.isActiveAndEnabled;

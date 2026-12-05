@@ -8,6 +8,15 @@
 /[Mm]emoryCaptures.meta
 /[Rr]ecordings/
 /[Rr]ecordings.meta
+/[Pp]rofiler[Cc]aptures/
+/[Pp]rofiler[Cc]aptures.meta
+
+# Unity crash / build helper files
+sysinfo.txt
+crashlytics-build.properties
+*.tmp
+*.apk
+*.aab
 
 # Build output
 /[Bb]uild/
@@ -22,6 +31,8 @@
 # IDE caches and per-user files
 .vs/
 .idea/
+.vscode/
+*.code-workspace
 *.csproj.user
 *.suo
 *.user
